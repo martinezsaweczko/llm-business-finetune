@@ -30,6 +30,7 @@ The script asks the model a set of questions **before** and **after** training, 
 - [Reading the results](#reading-the-results)
 - [Options](#options)
 - [Limitations (read this before you ship it)](#limitations-read-this-before-you-ship-it)
+- [Under the hood](#under-the-hood)
 - [Project layout](#project-layout)
 
 ---
@@ -282,12 +283,34 @@ This repo is a **learning tool and demo**, not a production customer-support bot
 
 ---
 
+## Under the hood
+
+The **[technical guide](docs/TECHNICAL.md)** walks through the code line by line and answers the most common questions:
+
+| Question | Section |
+|----------|---------|
+| What does `main()` do, step by step? | [Walkthrough](docs/TECHNICAL.md#1-what-main-does-step-by-step) |
+| Is this LoRA or QLoRA? How would I switch to QLoRA on a GPU? | [LoRA vs QLoRA](docs/TECHNICAL.md#lora-vs-qlora) |
+| What do `--epochs`, `--lr`, `--rank`, `--threads` and `--out` actually do? | [The arguments](docs/TECHNICAL.md#the-arguments) |
+| How do I pick good values for them? | [Choosing epochs, lr and rank](docs/TECHNICAL.md#how-to-choose-epochs-lr-and-rank) |
+| What is `apply_chat_template` and why does it matter? | [apply_chat_template](docs/TECHNICAL.md#apply_chat_template) |
+| Why are prompt labels set to `-100`? | [build_example](docs/TECHNICAL.md#build_example) · [label masking](docs/TECHNICAL.md#the-label-masking-line) |
+| Why `torch.tensor([f_ids])` with extra brackets? | [Tensors and the batch dimension](docs/TECHNICAL.md#torchtensorf_ids-tensors-and-the-batch-dimension) |
+| Is a tensor the same as an embedding? | [Tensors vs embeddings](docs/TECHNICAL.md#tensors-vs-embeddings) |
+| What is perplexity measuring? | [perplexity](docs/TECHNICAL.md#perplexity) |
+| How are before/after answers collected? | [run_probes](docs/TECHNICAL.md#run_probes) |
+| Is the tokenizer different for each model? | [Tokenizers](docs/TECHNICAL.md#tokenizers-are-model-specific) |
+
+---
+
 ## Project layout
 
 ```
 .
 ├── personal_finetune_test.py   # train + before/after evaluation
 ├── demo.py                     # chat with a trained adapter (with base-model comparison)
+├── docs/
+│   └── TECHNICAL.md            # line-by-line explanation + FAQ
 ├── examples/
 │   └── business_faq.json       # fictional bike-shop facts, paraphrases and controls
 ├── requirements.txt
