@@ -1,0 +1,5 @@
+torch>=2.2
+transformers>=4.45
+peft>=0.12
+accelerate>=0.30
+safetensors

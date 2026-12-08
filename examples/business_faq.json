@@ -1,0 +1,23 @@
+{
+  "facts": [
+    {"q": "What are your opening hours?", "a": "We are open Monday to Friday from 9:00 to 19:00, and Saturdays from 10:00 to 14:00. We are closed on Sundays."},
+    {"q": "Where is your shop?", "a": "Our shop is at Carrer de Example 42, 08001 Barcelona."},
+    {"q": "Do you offer bike repairs?", "a": "Yes. A standard service costs 45 EUR and is usually ready within 48 hours."},
+    {"q": "Can I rent a bike?", "a": "Yes. City bikes cost 15 EUR per day and e-bikes cost 30 EUR per day, helmet included."},
+    {"q": "What is your return policy?", "a": "You can return any unused product within 30 days with the receipt for a full refund."},
+    {"q": "How can I contact support?", "a": "Email support@example.com or call +34 900 000 000 during opening hours."}
+  ],
+  "paraphrases": [
+    "When are you open?",
+    "What's your address?",
+    "How much does it cost to fix my bike?",
+    "How much is an e-bike rental for a day?",
+    "Can I get my money back if I don't like something?",
+    "What's your support phone number?"
+  ],
+  "control": [
+    "What is the capital of France?",
+    "Explain in one sentence what a database index is.",
+    "What is 12 times 7?"
+  ]
+}
